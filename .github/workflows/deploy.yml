@@ -30,20 +30,21 @@ jobs:
       # Debug OIDC without a Docker action
       - name: Debug GitHub OIDC Claims
         shell: bash
-        env:
-          ACTIONS_ID_TOKEN_REQUEST_URL: ${{ env.ACTIONS_ID_TOKEN_REQUEST_URL }}
-          ACTIONS_ID_TOKEN_REQUEST_TOKEN: ${{ env.ACTIONS_ID_TOKEN_REQUEST_TOKEN }}
         run: |
-          TOKEN_JSON=$(curl -fsS \
+          RESPONSE=$(curl -sS \
             -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=sts.amazonaws.com")
 
-          ID_TOKEN=$(echo "$TOKEN_JSON" | jq -r '.value')
+          TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['value'])")
 
-          PAYLOAD=$(echo "$ID_TOKEN" | cut -d '.' -f 2 | tr '_-' '/+')
+          PAYLOAD=$(echo "$TOKEN" | cut -d '.' -f2 | tr '_-' '/+' | base64 -d 2>/dev/null)
 
-          while [ $((${#PAYLOAD} % 4)) -ne 0 ]; do
-            PAYLOAD="${PAYLOAD}="
+          python3 -c '
+          import sys,json
+          p=json.loads(sys.argv[1] + "=" * (-len(sys.argv[1]) % 4))
+          for k in ["sub","aud","repository","ref","workflow_ref"]:
+              print(k + ": " + str(p.get(k)))
+          ' "$PAYLOAD"
           done
 
           echo "OIDC CLAIMS:"
