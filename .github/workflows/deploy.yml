@@ -20,14 +20,14 @@ env:
 
 jobs:
   build-push-deploy:
-    name: Build and Deploy
+    name: Build and Deploy Crop Application
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout GitHub Repository
         uses: actions/checkout@v4
 
-      # Debug OIDC without a Docker action
+      # STEP 1: Debug OIDC Claims
       - name: Debug GitHub OIDC Claims
         shell: bash
         run: |
@@ -37,46 +37,37 @@ jobs:
 
           TOKEN=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['value'])")
 
-          PAYLOAD=$(echo "$TOKEN" | cut -d '.' -f2 | tr '_-' '/+' | base64 -d 2>/dev/null)
+          printf '%s' "$TOKEN" | python3 -c '
+          import sys, json, base64
 
-          python3 -c '
-          import sys,json
-          p=json.loads(sys.argv[1] + "=" * (-len(sys.argv[1]) % 4))
-          for k in ["sub","aud","repository","ref","workflow_ref"]:
-              print(k + ": " + str(p.get(k)))
-          ' "$PAYLOAD"
-          done
+          token = sys.stdin.read().strip()
+          payload = token.split(".")[1]
+          payload += "=" * (-len(payload) % 4)
 
-          echo "OIDC CLAIMS:"
-          echo "$PAYLOAD" | base64 -d | jq '{
-            iss,
-            aud,
-            sub,
-            repository,
-            repository_id,
-            repository_owner,
-            repository_owner_id,
-            ref,
-            workflow_ref
-          }'
+          data = json.loads(base64.urlsafe_b64decode(payload))
 
-      # AWS Authentication
+          for key in ["sub", "aud", "repository", "ref", "workflow_ref"]:
+              print(f"{key}: {data.get(key)}")
+          '
+
+      # STEP 2: Configure AWS Credentials
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
           aws-region: ${{ env.AWS_REGION }}
-          role-session-name: GitHubActionsCropDeploy
 
+      # STEP 3: Verify AWS Identity
       - name: Verify AWS Identity
-        run: aws sts get-caller-identity
+        run: |
+          aws sts get-caller-identity
 
-      # ECR Login
+      # STEP 4: Login to Amazon ECR
       - name: Login to Amazon ECR
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      # Docker Build
+      # STEP 5: Build Docker Image
       - name: Build Docker Image
         id: build-image
         env:
@@ -86,7 +77,7 @@ jobs:
           docker build -t "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" .
           echo "image=$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG" >> "$GITHUB_OUTPUT"
 
-      # Push to ECR
+      # STEP 6: Push Image to ECR
       - name: Push Docker Image to ECR
         env:
           REGISTRY: ${{ steps.login-ecr.outputs.registry }}
@@ -94,7 +85,7 @@ jobs:
         run: |
           docker push "$REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
 
-      # Update Task Definition
+      # STEP 7: Update ECS Task Definition
       - name: Update ECS Task Definition
         id: task-def
         uses: aws-actions/amazon-ecs-render-task-definition@v1
@@ -103,7 +94,7 @@ jobs:
           container-name: ${{ env.CONTAINER_NAME }}
           image: ${{ steps.build-image.outputs.image }}
 
-      # Deploy to ECS
+      # STEP 8: Deploy to ECS
       - name: Deploy Application to ECS
         uses: aws-actions/amazon-ecs-deploy-task-definition@v2
         with:
