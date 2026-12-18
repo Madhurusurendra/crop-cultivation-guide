@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crop Cultivation Guide</title>
+<style>
+:root{--green:#216b3a;--dark:#174b2b;--pale:#edf6ee;--ink:#1f3025;--muted:#647469}
+*{box-sizing:border-box}body{margin:0;background:#f4f7f3;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:linear-gradient(120deg,var(--dark),#38864a);color:#fff;padding:27px 18px;text-align:center}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#e2f0e4}
+main{max-width:1100px;margin:auto;padding:24px 16px 50px}
+.panel{background:#fff;border:1px solid #e0e9e0;border-radius:15px;padding:20px;margin:15px 0;box-shadow:0 4px 16px #173c1708}
+.hidden{display:none!important}
+input{width:100%;padding:14px;border:1px solid #cad8ca;border-radius:10px;font-size:16px;margin:9px 0 13px}
+button{border:0;border-radius:9px;padding:12px 17px;background:var(--green);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#e6f0e7;color:var(--dark)}
+button:focus,input:focus{outline:3px solid #b7d9bd;outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px}
+.crop{background:white;border:1px solid #dfe9df;border-radius:13px;padding:18px;text-align:left;color:var(--ink);cursor:pointer;box-shadow:0 3px 12px #173c1708}
+.crop:hover{border-color:#65a575;transform:translateY(-2px)}
+.crop .emoji{font-size:38px}.crop h3{margin:9px 0 5px}.muted{color:var(--muted);font-size:14px;line-height:1.55}
+.tag{display:inline-block;background:var(--pale);color:var(--dark);padding:6px 9px;border-radius:30px;font-size:12px;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--pale);border-radius:10px;padding:13px}.stat b{display:block;color:var(--dark);margin-bottom:5px}
+h2{margin-top:0}h3{color:var(--dark)}.timeline{border-left:3px solid #9ac5a0;padding-left:16px;margin-left:6px}
+.stage{position:relative;margin:0 0 17px}.stage:before{content:"";position:absolute;left:-23px;top:4px;width:10px;height:10px;border-radius:50%;background:#39824a}
+.stage h4{margin:0 0 5px}.stage p{margin:0;color:#526258;line-height:1.55}
+.notice{background:#fff8e6;border-left:4px solid #d39a2f;padding:14px;border-radius:8px;line-height:1.6;font-size:14px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:560px){main{padding:16px 11px 35px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><h1>🌱 Crop Cultivation Guide</h1><p>Practical crop information from sowing to harvest</p></header>
+<main>
+<section id="farmer-screen" class="panel">
+<h2>Welcome, Farmer 👨‍🌾</h2>
+<p class="muted">Please enter your name to continue.</p>
+<form id="farmer-form">
+<label for="farmer-name"><b>Farmer name</b></label>
+<input id="farmer-name" name="farmerName" maxlength="60" placeholder="Enter your name" required autocomplete="name">
+<button type="submit">Continue →</button>
+</form>
+</section>
+
+<section id="crop-screen" class="hidden">
+<div class="panel">
+<h2 id="welcome"></h2><p class="muted">Choose a crop to view its cultivation guide.</p>
+<input id="search" placeholder="🔎 Search the 10 crops..." aria-label="Search crops">
+</div>
+<div id="crop-grid" class="grid"></div>
+</section>
+
+<section id="detail-screen" class="hidden">
+<button class="secondary" id="back-button">← Back to crops</button>
+<div id="crop-detail"></div>
+</section>
+</main>
+<footer>Crop Cultivation Guide · Educational information · Confirm local recommendations before field use.</footer>
+<script>
+let cropData=[];
+let farmerName="";
+const farmerScreen=document.getElementById("farmer-screen");
+const cropScreen=document.getElementById("crop-screen");
+const detailScreen=document.getElementById("detail-screen");
+const grid=document.getElementById("crop-grid");
+
+function showScreen(screen){
+  [farmerScreen,cropScreen,detailScreen].forEach(s=>s.classList.add("hidden"));
+  screen.classList.remove("hidden");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function renderCrops(){
+  const q=document.getElementById("search").value.trim().toLowerCase();
+  const matches=cropData.filter(c=>c.name.toLowerCase().includes(q));
+  grid.replaceChildren();
+  if(!matches.length){grid.textContent="No matching crops found.";return;}
+  matches.forEach(c=>{
+    const button=document.createElement("button");
+    button.className="crop";
+    button.type="button";
+    const emoji=document.createElement("div");emoji.className="emoji";emoji.textContent=c.emoji;
+    const name=document.createElement("h3");name.textContent=c.name;
+    const duration=document.createElement("div");duration.className="muted";duration.textContent="⏳ "+c.duration;
+    const season=document.createElement("span");season.className="tag";season.textContent=c.season;
+    button.append(emoji,name,duration,season);
+    button.addEventListener("click",()=>showCrop(c.id));
+    grid.append(button);
+  });
+}
+function makeTimeline(title,items){
+  const section=document.createElement("section");section.className="panel";
+  const h=document.createElement("h3");h.textContent=title;section.append(h);
+  const timeline=document.createElement("div");timeline.className="timeline";
+  items.forEach(([label,description])=>{
+    const item=document.createElement("div");item.className="stage";
+    const heading=document.createElement("h4");heading.textContent=label;
+    const p=document.createElement("p");p.textContent=description;
+    item.append(heading,p);timeline.append(item);
+  });
+  section.append(timeline);return section;
+}
+function addParagraph(parent,label,value){
+  const p=document.createElement("p");
+  const b=document.createElement("b");b.textContent=label+": ";
+  p.append(b,document.createTextNode(value));parent.append(p);
+}
+function showCrop(id){
+  const c=cropData.find(x=>x.id===id);if(!c)return;
+  const root=document.getElementById("crop-detail");root.replaceChildren();
+  const hero=document.createElement("div");hero.className="panel";
+  const title=document.createElement("h2");title.textContent=c.emoji+" "+c.name+" Cultivation Guide";
+  const stats=document.createElement("div");stats.className="stats";
+  [[ "Duration",c.duration ],["Season",c.season],["Farmer",farmerName]].forEach(([k,v])=>{
+    const box=document.createElement("div");box.className="stat";
+    const b=document.createElement("b");b.textContent=k;box.append(b,document.createTextNode(v));stats.append(box);
+  });
+  hero.append(title,stats);root.append(hero);
+  const req=document.createElement("section");req.className="panel";
+  const heading=document.createElement("h3");heading.textContent="🌍 Crop requirements";req.append(heading);
+  [["Soil",c.soil],["Climate",c.climate],["Water",c.water],["Fertilizer",c.fertilizer]].forEach(([k,v])=>addParagraph(req,k,v));
+  root.append(req);
+  root.append(makeTimeline("📅 Crop growth stages",c.stages));
+  root.append(makeTimeline("🐛 Pest and disease management by crop stage",c.pests));
+  const harvest=document.createElement("section");harvest.className="panel";
+  const hh=document.createElement("h3");hh.textContent="🚜 Harvesting information";
+  const hp=document.createElement("p");hp.textContent=c.harvest;
+  harvest.append(hh,hp);root.append(harvest);
+  const notice=document.createElement("div");notice.className="notice";
+  notice.textContent="Pesticide safety: This guide does not prescribe a fixed chemical spray schedule or brand. First identify the pest or disease and assess whether treatment is needed. Prefer integrated pest management, field sanitation, resistant varieties, traps and biological controls. If a pesticide is necessary, ask your local Agriculture Officer/KVK to confirm a currently registered product for this crop and pest. Follow the product label, dose, protective equipment, re-entry interval and pre-harvest interval. Never spray by calendar alone.";
+  root.append(notice);
+  showScreen(detailScreen);
+}
+document.getElementById("farmer-form").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=document.getElementById("farmer-name").value.trim();
+  if(!name)return;
+  farmerName=name;
+  document.getElementById("welcome").textContent="Welcome, "+farmerName+"! 🌱";
+  showScreen(cropScreen);renderCrops();
+});
+document.getElementById("search").addEventListener("input",renderCrops);
+document.getElementById("back-button").addEventListener("click",()=>showScreen(cropScreen));
+
+fetch("/crops.json")
+ .then(r=>{if(!r.ok)throw new Error("Could not load crop information");return r.json();})
+ .then(data=>{cropData=data;})
+ .catch(()=>{grid.textContent="Unable to load crop data. Please refresh the page.";});
+</script>
+</body>
+</html>

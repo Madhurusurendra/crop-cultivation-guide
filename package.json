@@ -1,0 +1,10 @@
+{
+  "name": "crop-cultivation-guide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js crop cultivation guide for farmers",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  }
+}

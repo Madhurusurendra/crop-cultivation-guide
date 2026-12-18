@@ -1,0 +1,562 @@
+[
+  {
+    "id": "rice",
+    "name": "Rice",
+    "emoji": "🌾",
+    "duration": "120–140 days",
+    "season": "Kharif / Rabi (variety and region dependent)",
+    "soil": "Clay loam to clay soils that retain moisture and have suitable drainage.",
+    "climate": "Warm, humid conditions; avoid damaging extremes during flowering.",
+    "water": "Water scheduling depends on establishment method, soil and rainfall. Avoid assuming continuous flooding is always required.",
+    "fertilizer": "Use a soil-test-based nutrient plan; split nitrogen as advised for the selected variety and local system.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare and level the field; arrange suitable drainage."
+      ],
+      [
+        "Nursery / sowing",
+        "Use certified seed and the locally recommended transplanting or direct-seeding method."
+      ],
+      [
+        "Tillering",
+        "Monitor weeds, plant population, nutrients and water."
+      ],
+      [
+        "Panicle initiation and flowering",
+        "Avoid moisture stress; scout for pests and diseases."
+      ],
+      [
+        "Grain filling",
+        "Monitor grain development and maintain suitable field moisture."
+      ],
+      [
+        "Maturity",
+        "Harvest when grains reach the variety-appropriate maturity stage."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use clean seed, resistant varieties where available, crop rotation and field sanitation."
+      ],
+      [
+        "Early growth",
+        "Scout regularly for seedling damage, stem-borer symptoms and weeds; conserve beneficial insects."
+      ],
+      [
+        "Mid-season",
+        "Monitor leaf folder, planthoppers and disease symptoms. Use traps or biological options where suitable."
+      ],
+      [
+        "Late season",
+        "Check panicles and grains for damage and disease. Treat only after correct identification and local threshold-based advice."
+      ]
+    ],
+    "harvest": "Often around 120–140 days, but variety, season and planting method change the duration. Harvest at crop maturity, not by calendar alone."
+  },
+  {
+    "id": "cotton",
+    "name": "Cotton",
+    "emoji": "☁️",
+    "duration": "150–180 days",
+    "season": "Mainly Kharif",
+    "soil": "Well-drained black cotton soil or suitable loam.",
+    "climate": "Warm, sunny conditions; waterlogging can damage the crop.",
+    "water": "Manage moisture according to rainfall and soil; flowering and boll development are important stages.",
+    "fertilizer": "Base nutrient application on soil testing and local agricultural recommendations.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare a well-drained field and plan suitable spacing."
+      ],
+      [
+        "Sowing",
+        "Use certified seed of a locally recommended variety."
+      ],
+      [
+        "Vegetative growth",
+        "Manage weeds and inspect plants regularly."
+      ],
+      [
+        "Squaring and flowering",
+        "Monitor plant health, moisture and insect activity."
+      ],
+      [
+        "Boll development",
+        "Scout bolls for damage and disease."
+      ],
+      [
+        "Picking",
+        "Pick fully opened, dry bolls; more than one picking may be needed."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Choose locally recommended varieties and maintain field sanitation."
+      ],
+      [
+        "Early growth",
+        "Scout for sucking pests; avoid routine sprays that harm beneficial insects."
+      ],
+      [
+        "Mid-season",
+        "Monitor sucking pests and bollworm damage; use recommended traps and scouting."
+      ],
+      [
+        "Late season",
+        "Continue boll inspection and follow local pink bollworm advisories. Chemical control only when justified and label-approved."
+      ]
+    ],
+    "harvest": "Usually several pickings as bolls open. Harvest only dry, fully opened cotton; total crop duration varies by variety."
+  },
+  {
+    "id": "red-gram",
+    "name": "Red Gram (Pigeon Pea)",
+    "emoji": "🫘",
+    "duration": "150–180 days",
+    "season": "Mainly Kharif",
+    "soil": "Well-drained red or black soils; avoid prolonged waterlogging.",
+    "climate": "Warm conditions and moderate rainfall.",
+    "water": "Often rainfed; moisture is important during establishment, flowering and pod formation.",
+    "fertilizer": "Use soil-test-based nutrients; seed inoculation may be recommended by local agriculture experts.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare a well-drained field; plan sole crop or intercrop spacing."
+      ],
+      [
+        "Sowing",
+        "Use certified seed of a suitable maturity group."
+      ],
+      [
+        "Vegetative growth",
+        "Control weeds early and inspect plant stand."
+      ],
+      [
+        "Flowering",
+        "Monitor flower shedding, moisture and insect activity."
+      ],
+      [
+        "Pod development",
+        "Scout pods for borer damage."
+      ],
+      [
+        "Maturity",
+        "Harvest when most pods are mature and brown."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use healthy seed, crop rotation and recommended seed treatment."
+      ],
+      [
+        "Early growth",
+        "Inspect seedlings and leaves; manage weeds and remove heavily affected plants where advised."
+      ],
+      [
+        "Mid-season",
+        "Scout flowers and foliage; encourage natural enemies and use suitable traps."
+      ],
+      [
+        "Pod stage",
+        "Check pods frequently for pod-borer damage. Seek local threshold-based advice before any pesticide use."
+      ]
+    ],
+    "harvest": "Commonly around 150–180 days for medium-duration types; early and long-duration varieties differ. Harvest at pod maturity."
+  },
+  {
+    "id": "maize",
+    "name": "Maize",
+    "emoji": "🌽",
+    "duration": "90–120 days",
+    "season": "Kharif / Rabi / Summer (region dependent)",
+    "soil": "Fertile, well-drained loam.",
+    "climate": "Warm conditions with adequate sunlight.",
+    "water": "Avoid moisture stress around tasseling, silking and grain filling.",
+    "fertilizer": "Use soil-test-based NPK recommendations and split nitrogen as locally advised.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare a fine, well-drained seedbed."
+      ],
+      [
+        "Sowing",
+        "Use certified seed and recommended spacing."
+      ],
+      [
+        "Knee-high stage",
+        "Control weeds and inspect leaves and whorls."
+      ],
+      [
+        "Tasseling and silking",
+        "Maintain suitable moisture and scout for pests."
+      ],
+      [
+        "Grain filling",
+        "Monitor cobs and grain development."
+      ],
+      [
+        "Maturity",
+        "Harvest when the crop reaches physiological maturity and grain is suitable for drying."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use quality seed and locally recommended seed treatment."
+      ],
+      [
+        "Early growth",
+        "Inspect leaf whorls for fall armyworm-like damage; confirm pest identity."
+      ],
+      [
+        "Mid-season",
+        "Scout stems and leaves for borer and defoliator damage; use biological measures where suitable."
+      ],
+      [
+        "Cob development",
+        "Inspect cobs for insect and fungal damage; follow local advisories."
+      ]
+    ],
+    "harvest": "Often 90–120 days depending on hybrid and season. Confirm maturity before harvest and dry grain safely."
+  },
+  {
+    "id": "groundnut",
+    "name": "Groundnut",
+    "emoji": "🥜",
+    "duration": "100–120 days",
+    "season": "Kharif / Rabi / Summer (region dependent)",
+    "soil": "Loose, well-drained sandy loam or red loam.",
+    "climate": "Warm conditions with suitable rainfall.",
+    "water": "Avoid waterlogging; moisture matters during flowering, pegging and pod development.",
+    "fertilizer": "Use soil-test-based nutrients; calcium/gypsum recommendations depend on soil and local guidance.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare loose soil that allows pegs to enter the soil."
+      ],
+      [
+        "Sowing",
+        "Use healthy, certified seed and recommended spacing."
+      ],
+      [
+        "Vegetative growth",
+        "Manage weeds and inspect plant health."
+      ],
+      [
+        "Flowering and pegging",
+        "Avoid disturbing pegs and maintain suitable soil moisture."
+      ],
+      [
+        "Pod development",
+        "Check crop condition and pod development."
+      ],
+      [
+        "Maturity",
+        "Check pod maturity before lifting plants."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use clean seed and crop rotation."
+      ],
+      [
+        "Early growth",
+        "Inspect seedlings and soil for damage."
+      ],
+      [
+        "Mid-season",
+        "Scout for leaf miner, defoliators and leaf-spot symptoms; use field sanitation and suitable biological options."
+      ],
+      [
+        "Late season",
+        "Inspect foliage and pods; avoid unnecessary late applications."
+      ]
+    ],
+    "harvest": "Often around 100–120 days, varying by variety. Check pod maturity by sampling before harvest."
+  },
+  {
+    "id": "green-gram",
+    "name": "Green Gram (Moong)",
+    "emoji": "🌿",
+    "duration": "60–75 days",
+    "season": "Kharif / Rabi / Summer (region dependent)",
+    "soil": "Well-drained sandy loam to loam.",
+    "climate": "Warm conditions; avoid waterlogging.",
+    "water": "Generally modest water requirement; avoid standing water and moisture stress at flowering/pod formation.",
+    "fertilizer": "Use soil-test-based nutrients; suitable Rhizobium inoculation may be advised.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare a clean, well-drained field."
+      ],
+      [
+        "Sowing",
+        "Use certified seed and recommended spacing."
+      ],
+      [
+        "Vegetative growth",
+        "Control weeds early and inspect seedlings."
+      ],
+      [
+        "Flowering",
+        "Monitor moisture and insect activity."
+      ],
+      [
+        "Pod development",
+        "Check pods for damage and maturity."
+      ],
+      [
+        "Harvest",
+        "Harvest mature pods; multiple pickings may be needed."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use healthy seed and crop rotation."
+      ],
+      [
+        "Early growth",
+        "Scout for sucking pests and seedling damage."
+      ],
+      [
+        "Mid-season",
+        "Monitor whiteflies, thrips and virus-like symptoms; confirm diagnosis."
+      ],
+      [
+        "Pod stage",
+        "Inspect for pod borers and pod-sucking insects; use locally approved integrated management."
+      ]
+    ],
+    "harvest": "Often 60–75 days. Pick when pods mature; harvest timing varies by variety and season."
+  },
+  {
+    "id": "black-gram",
+    "name": "Black Gram (Urad)",
+    "emoji": "🫘",
+    "duration": "70–90 days",
+    "season": "Kharif / Rabi / Summer (region dependent)",
+    "soil": "Well-drained loam or clay loam.",
+    "climate": "Warm conditions; sensitive to prolonged waterlogging.",
+    "water": "Avoid standing water; manage moisture around flowering and pod formation.",
+    "fertilizer": "Use soil-test-based nutrients and locally recommended seed inoculation.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare a well-drained field."
+      ],
+      [
+        "Sowing",
+        "Use certified seed and recommended spacing."
+      ],
+      [
+        "Vegetative growth",
+        "Manage weeds and inspect the crop."
+      ],
+      [
+        "Flowering",
+        "Monitor plant health and moisture."
+      ],
+      [
+        "Pod formation",
+        "Scout pods for damage."
+      ],
+      [
+        "Maturity",
+        "Harvest when most pods are mature and dark."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use healthy seed and crop rotation."
+      ],
+      [
+        "Early growth",
+        "Inspect for seedling damage and sucking pests."
+      ],
+      [
+        "Mid-season",
+        "Monitor whiteflies and yellow-mosaic-like symptoms; confirm disease and seek local advice."
+      ],
+      [
+        "Pod stage",
+        "Inspect pods for borers and sucking pests; follow integrated pest management guidance."
+      ]
+    ],
+    "harvest": "Usually around 70–90 days depending on variety and conditions. Harvest at pod maturity."
+  },
+  {
+    "id": "chilli",
+    "name": "Chilli",
+    "emoji": "🌶️",
+    "duration": "150–210 days",
+    "season": "Kharif / Rabi (transplanting season varies)",
+    "soil": "Well-drained fertile loam with suitable organic matter.",
+    "climate": "Warm conditions; extreme heat and waterlogging can affect flowering and fruiting.",
+    "water": "Maintain even moisture without waterlogging; avoid stress during flowering and fruit development.",
+    "fertilizer": "Use soil-test-based nutrients and split applications according to local horticulture guidance.",
+    "stages": [
+      [
+        "Nursery",
+        "Raise healthy seedlings using clean nursery media and disease-free seed."
+      ],
+      [
+        "Transplanting",
+        "Transplant healthy seedlings at locally recommended spacing."
+      ],
+      [
+        "Vegetative growth",
+        "Manage weeds and monitor leaf and stem health."
+      ],
+      [
+        "Flowering",
+        "Avoid moisture stress and inspect flowers."
+      ],
+      [
+        "Fruit development",
+        "Monitor fruit quality, pests and diseases."
+      ],
+      [
+        "Picking",
+        "Pick mature green or red fruits according to market purpose."
+      ]
+    ],
+    "pests": [
+      [
+        "Nursery",
+        "Use clean trays/media and inspect seedlings for damping-off and sucking pests."
+      ],
+      [
+        "Early field growth",
+        "Scout for thrips, mites and leaf-curl symptoms; confirm the cause."
+      ],
+      [
+        "Mid-season",
+        "Monitor flowers and leaves; use sticky traps and biological measures where appropriate."
+      ],
+      [
+        "Fruiting and picking",
+        "Inspect fruits for fruit borer and rot. Follow local horticulture advice and pre-harvest intervals."
+      ]
+    ],
+    "harvest": "First picking commonly begins around 75–100 days after transplanting, with repeated pickings; total crop period can be 150–210 days."
+  },
+  {
+    "id": "soybean",
+    "name": "Soybean",
+    "emoji": "🌱",
+    "duration": "90–120 days",
+    "season": "Mainly Kharif",
+    "soil": "Well-drained loamy soil.",
+    "climate": "Warm conditions and well-distributed rainfall.",
+    "water": "Avoid waterlogging; flowering and pod filling are important moisture stages.",
+    "fertilizer": "Use soil-test-based nutrients and recommended Rhizobium/Bradyrhizobium inoculation.",
+    "stages": [
+      [
+        "Land preparation",
+        "Prepare a level, well-drained seedbed."
+      ],
+      [
+        "Sowing",
+        "Use certified seed and recommended inoculation."
+      ],
+      [
+        "Vegetative growth",
+        "Manage weeds and inspect plants."
+      ],
+      [
+        "Flowering",
+        "Monitor moisture, insects and disease symptoms."
+      ],
+      [
+        "Pod filling",
+        "Inspect pods and maintain suitable moisture."
+      ],
+      [
+        "Maturity",
+        "Harvest when most pods are mature and plants begin to dry."
+      ]
+    ],
+    "pests": [
+      [
+        "Before planting",
+        "Use certified seed and suitable crop rotation."
+      ],
+      [
+        "Early growth",
+        "Inspect seedlings and weeds."
+      ],
+      [
+        "Mid-season",
+        "Scout for defoliators, stem pests and disease symptoms."
+      ],
+      [
+        "Pod filling",
+        "Inspect pods and seeds for insect damage; use local threshold-based guidance."
+      ]
+    ],
+    "harvest": "Often 90–120 days. Harvest when pods are mature and avoid delays that increase shattering risk."
+  },
+  {
+    "id": "tomato",
+    "name": "Tomato",
+    "emoji": "🍅",
+    "duration": "90–150 days",
+    "season": "Kharif / Rabi / Summer (region dependent)",
+    "soil": "Well-drained fertile sandy loam or loam.",
+    "climate": "Moderate temperatures; heat and humidity affect fruit set and disease pressure.",
+    "water": "Provide regular, even moisture; avoid waterlogging and large moisture fluctuations.",
+    "fertilizer": "Use soil-test-based nutrients and split feeding according to horticulture recommendations.",
+    "stages": [
+      [
+        "Nursery",
+        "Raise healthy seedlings in clean nursery media."
+      ],
+      [
+        "Transplanting",
+        "Transplant vigorous seedlings at recommended spacing."
+      ],
+      [
+        "Vegetative growth",
+        "Support plants as needed; manage weeds and inspect leaves."
+      ],
+      [
+        "Flowering and fruit set",
+        "Maintain even moisture and monitor flower/fruit set."
+      ],
+      [
+        "Fruit development",
+        "Inspect fruits for pest damage and disease."
+      ],
+      [
+        "Picking",
+        "Harvest at the maturity stage required for the market."
+      ]
+    ],
+    "pests": [
+      [
+        "Nursery",
+        "Use clean media and monitor damping-off and sucking pests."
+      ],
+      [
+        "Early field growth",
+        "Scout for whiteflies, leaf miners and virus symptoms."
+      ],
+      [
+        "Mid-season",
+        "Monitor fruit borer and leaf diseases; use traps and biological measures where suitable."
+      ],
+      [
+        "Fruiting",
+        "Inspect fruits frequently and observe all label pre-harvest intervals if an approved treatment is used."
+      ]
+    ],
+    "harvest": "First harvest may begin around 60–90 days after transplanting, with repeated picking; total duration depends on variety and season."
+  }
+]
