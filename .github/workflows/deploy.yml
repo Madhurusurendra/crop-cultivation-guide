@@ -92,6 +92,4 @@ jobs:
           docker push "${{ steps.build-image.outputs.image }}"
 
       
-            --services "${{ secrets.ECS_SERVICE }}" \
-            --query 'services[0].{Status:status,Desired:desiredCount,Running:runningCount,Pending:pendingCount,Events:events[0:5].[message]}' \
-            --output json
+            
