@@ -62,7 +62,7 @@ jobs:
       - name: Build Docker Image
         id: build-image
         run: |
-          IMAGE_URI="public.ecr.aws/y8i8n1i8/ecr-repo:${GITHUB_SHA}"
+          IMAGE_URI="public.ecr.aws/y8i8n1i8/crop-cultivation-guide:${GITHUB_SHA}"
 
           docker build -t "$IMAGE_URI" .
 
