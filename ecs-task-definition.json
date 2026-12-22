@@ -1,16 +1,16 @@
 {
-  "taskDefinitionArn": "arn:aws:ecs:ap-south-1:229034890971:task-definition/crop-cultivation-task:16",
+  "taskDefinitionArn": "arn:aws:ecs:ap-south-1:229034890971:task-definition/crop-cultivation-task:20",
   "containerDefinitions": [
     {
       "name": "Main",
-      "image": "public.ecr.aws/y8i8n1i8/ecr-repo:37b7a1a4587f610333245d0801c1ca696960bdf1",
+      "image": "public.ecr.aws/y8i8n1i8/crop-cultivation-guide:2e728101df309d5fe60195e14f7faa456d4b190f",
       "cpu": 0,
       "portMappings": [
         {
-          "containerPort": 3000,
-          "hostPort": 3000,
+          "containerPort": 80,
+          "hostPort": 80,
           "protocol": "tcp",
-          "name": "main-3000-tcp",
+          "name": "main-80-tcp",
           "appProtocol": "http"
         }
       ],
@@ -34,10 +34,10 @@
     }
   ],
   "family": "crop-cultivation-task",
-  "taskRoleArn": "arn:aws:iam::229034890971:role/task-role",
-  "executionRoleArn": "arn:aws:iam::229034890971:role/ecsTaskExecutionRole-main",
+  "taskRoleArn": "arn:aws:iam::229034890971:role/ECS-role-315606da",
+  "executionRoleArn": "arn:aws:iam::229034890971:role/ecsTaskExecutionRole-doc",
   "networkMode": "awsvpc",
-  "revision": 16,
+  "revision": 20,
   "volumes": [],
   "status": "ACTIVE",
   "requiresAttributes": [
@@ -66,8 +66,8 @@
   "placementConstraints": [],
   "compatibilities": [
     "EC2",
-    "FARGATE",
-    "MANAGED_INSTANCES"
+    "MANAGED_INSTANCES",
+    "FARGATE"
   ],
   "runtimePlatform": {
     "cpuArchitecture": "X86_64",
@@ -78,7 +78,7 @@
   ],
   "cpu": "1024",
   "memory": "3072",
-  "registeredAt": "2026-12-22T11:30:27.873Z",
+  "registeredAt": "2026-12-22T13:01:34.415Z",
   "registeredBy": "arn:aws:iam::229034890971:root",
   "enableFaultInjection": false,
   "tags": []
