@@ -62,7 +62,7 @@ jobs:
       - name: Build Docker Image
         id: build-image
         run: |
-          IMAGE_URI="public.ecr.aws/y8i8n1i8/ecr-repo:${GITHUB_SHA}"
+          IMAGE_URI="public.ecr.aws/y8i8n1i8/crop-cultivation-guide:${GITHUB_SHA}"
 
           docker build -t "$IMAGE_URI" .
 
@@ -82,31 +82,3 @@ jobs:
       - name: Push Docker Image
         run: |
           docker push "${{ steps.build-image.outputs.image }}"
-      # 12. Update ECS Task Definition
-      - name: Update ECS Task Definition
-        id: task-def
-        uses: aws-actions/amazon-ecs-render-task-definition@v1
-        with:
-          task-definition: ecs-task-definition.json
-          container-name: Main
-          image: ${{ steps.build-image.outputs.image }}
-
-      # 13. Deploy to Amazon ECS
-      - name: Deploy to Amazon ECS
-        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
-        with:
-          task-definition: ${{ steps.task-def.outputs.task-definition }}
-          service: ${{ secrets.ECS_SERVICE }}
-          cluster: ${{ secrets.ECS_CLUSTER }}
-          wait-for-service-stability: true
-
-      # 14. Check ECS Service
-      - name: Check ECS Service
-        if: always()
-        run: |
-          aws ecs describe-services \
-            --region "${{ secrets.AWS_REGION }}" \
-            --cluster "${{ secrets.ECS_CLUSTER }}" \
-            --services "${{ secrets.ECS_SERVICE }}" \
-            --query 'services[0].{Status:status,Desired:desiredCount,Running:runningCount,Pending:pendingCount,Events:events[0:5].[message]}' \
-            --output json
