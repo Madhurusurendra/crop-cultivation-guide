@@ -26,12 +26,11 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: npm
+          node-version: '22'
 
       # 3. Install Dependencies
       - name: Install Dependencies
-        run: npm install
+        run: npm install --package-lock=false
 
       # 4. Validate Node.js Application
       - name: Validate Application
@@ -45,8 +44,8 @@ jobs:
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           aws-region: ${{ secrets.AWS_REGION }}
 
-      # 6. Verify AWS Credentials
-      - name: Verify AWS Identity
+      # 6. Verify AWS Identity
+      - name: Verify AWS Credentials
         run: aws sts get-caller-identity
 
       # 7. Login to Amazon ECR
@@ -54,7 +53,7 @@ jobs:
         id: login-ecr
         uses: aws-actions/amazon-ecr-login@v2
 
-      # 8. Trivy Filesystem Scan
+      # 8. Trivy Filesystem Security Scan
       - name: Trivy FS Scan
         uses: aquasecurity/trivy-action@master
         with:
@@ -77,7 +76,7 @@ jobs:
 
           echo "image=$IMAGE_URI" >> "$GITHUB_OUTPUT"
 
-      # 10. Trivy Docker Image Scan
+      # 10. Trivy Docker Image Security Scan
       - name: Trivy Image Scan
         uses: aquasecurity/trivy-action@master
         with:
@@ -87,9 +86,12 @@ jobs:
           ignore-unfixed: true
           format: table
 
-      # 11. Push Docker Image to ECR
+      # 11. Push Docker Image to Amazon ECR
       - name: Push Docker Image to ECR
         run: |
           docker push "${{ steps.build-image.outputs.image }}"
 
-    
+      
+            --services "${{ secrets.ECS_SERVICE }}" \
+            --query 'services[0].{Status:status,Desired:desiredCount,Running:runningCount,Pending:pendingCount,Events:events[0:5].[message]}' \
+            --output json
